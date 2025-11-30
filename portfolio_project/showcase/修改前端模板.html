@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專業設計與開發作品集</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* 全站深色主題設定，模仿參考網站風格 */
+        body {
+            background-color: #0f0f0f; /* 極深灰/黑色背景 */
+            color: #ffffff;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 標題區域 */
+        .hero-section {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #2a2a2a 0%, #0f0f0f 100%);
+        }
+
+        /* Swiper 3D 輪播容器設定 */
+        .swiper {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 300px; /* 卡片寬度 */
+            height: 450px; /* 卡片高度 */
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            border: 1px solid #333;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        /* 卡片內部圖片與內容 */
+        .slide-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .btn-glow {
+            background: transparent;
+            border: 1px solid #d4af37; /* 金色邊框 */
+            color: #d4af37;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 15px #d4af37; /* 發光效果 */
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section" data-aos="fade-down" data-aos-duration="1000">
+        <h1 class="display-3 fw-bold text-uppercase" style="letter-spacing: 3px;">Portfolio</h1>
+        <p class="text-secondary">DESIGN | PYTHON | WEB</p>
+    </section>
+
+    <div class="container-fluid mb-5" data-aos="zoom-in" data-aos-duration="1200">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                
+                {% for project in projects %}
+                <div class="swiper-slide">
+                    <img src="{{ project.image.url }}" class="slide-img" alt="{{ project.title }}">
+                    <div class="slide-content">
+                        <span class="badge rounded-pill mb-2 
+                            {% if project.category == 'video' %}bg-danger
+                            {% elif project.category == 'python' %}bg-primary
+                            {% else %}bg-success{% endif %}">
+                            {{ project.get_category_display }}
+                        </span>
+                        
+                        <h4 class="mt-2">{{ project.title }}</h4>
+                        <p class="text-secondary small">{{ project.description|truncatechars:50 }}</p>
+                        <a href="{% url 'project_detail' project.pk %}" class="btn btn-glow mt-2">VIEW WORK</a>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // 1. 初始化 AOS 動畫庫
+        AOS.init();
+
+        // 2. 初始化 Swiper (3D Coverflow 效果 - 關鍵設定)
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow", // 啟用 3D 覆蓋流效果
+            grabCursor: true,    // 滑鼠游標變手型
+            centeredSlides: true, // 目前的 slide 居中
+            slidesPerView: "auto", // 自動調整顯示數量
+            loop: true,           // 無限循環
+            coverflowEffect: {
+                rotate: 50,       // 旋轉角度
+                stretch: 0,       // 拉伸
+                depth: 100,       // 深度 (近大遠小)
+                modifier: 1,      // 效果倍率
+                slideShadows: true, // 開啟陰影增強立體感
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            autoplay: {
+                delay: 2500,      // 自動播放間隔
+                disableOnInteraction: false,
+            },
+        });
+    </script>
+</body>
+</html>
